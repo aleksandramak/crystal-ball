@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crystal Ball</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 25%, #16213e 50%, #0f0e1a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #e0e0e0;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .instruction {
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+      opacity: 0.8;
+      letter-spacing: 1px;
+      font-weight: 300;
+      text-shadow: 0 0 10px rgba(138, 116, 249, 0.3);
+    }
+
+    .crystal-ball {
+      width: 300px;
+      height: 300px;
+      margin: 0 auto;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .crystal-ball:hover {
+      transform: scale(1.05);
+    }
+
+    .crystal-ball:active {
+      transform: scale(0.95);
+    }
+
+    .ball {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%,
+          rgba(138, 116, 249, 0.4) 0%,
+          rgba(94, 84, 142, 0.3) 25%,
+          rgba(58, 50, 89, 0.2) 50%,
+          rgba(26, 20, 46, 0.1) 100%);
+      box-shadow:
+        0 0 60px rgba(138, 116, 249, 0.4),
+        0 0 100px rgba(138, 116, 249, 0.2),
+        inset 0 0 60px rgba(138, 116, 249, 0.1),
+        inset 20px 20px 40px rgba(255, 255, 255, 0.1);
+      position: relative;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(138, 116, 249, 0.2);
+    }
+
+    .ball::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 20%;
+      width: 40%;
+      height: 40%;
+      background: radial-gradient(circle,
+          rgba(255, 255, 255, 0.3) 0%,
+          transparent 70%);
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+          rgba(138, 116, 249, 0.3) 0%,
+          transparent 70%);
+      animation: pulse 3s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    }
+
+    .prediction {
+      margin-top: 3rem;
+      font-size: 1.5rem;
+      min-height: 60px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 15px rgba(138, 116, 249, 0.5);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .prediction.show {
+      opacity: 1;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      opacity: 0.5;
+      letter-spacing: 1px;
+      font-weight: 300;
+    }
+
+    /* Stars background effect */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.3;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .crystal-ball {
+        width: 250px;
+        height: 250px;
+      }
+
+      .glow {
+        width: 270px;
+        height: 270px;
+      }
+
+      .instruction {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+
+      .prediction {
+        font-size: 1.2rem;
+        padding: 0 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <div class="instruction">
+      Shake the crystal ball to receive a message.
+    </div>
+
+    <div class="crystal-ball" id="crystalBall">
+      <div class="glow"></div>
+      <div class="ball"></div>
+    </div>
+
+    <div class="prediction" id="prediction"></div>
+  </div>
+
+  <div class="footer">
+    This is not a prophecy. It's a reflection.
+  </div>
+
+  <script>
+    // Prediction messages
+    const predictions = [
+      "You already know the answer.",
+      "Wait. This is not the moment.",
+      "Trust the pause.",
+      "Release control.",
+      "Something is aligning for you.",
+      "The path will reveal itself.",
+      "Silence holds your answer.",
+      "Let it unfold naturally.",
+      "You are exactly where you need to be.",
+      "The universe is listening.",
+      "Patience is your power now.",
+      "What you seek is seeking you."
+    ];
+    let currentIndex = -1;
+    // Crystal ball click event
+    const crystalBall = document.getElementById('crystalBall');
+    const predictionElement = document.getElementById('prediction');
+    crystalBall.addEventListener('click', () => {
+      // Hide current prediction
+      predictionElement.classList.remove('show');
+      setTimeout(() => {
+        // Get random prediction (ensure it's different from the last one)
+        let newIndex;
+        do {
+          newIndex = Math.floor(Math.random() * predictions.length);
+        } while (newIndex === currentIndex && predictions.length > 1);
+        currentIndex = newIndex;
+        predictionElement.textContent = predictions[currentIndex];
+        // Show new prediction
+        predictionElement.classList.add('show');
+      }, 300);
+    });
+    // Create stars
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      const numberOfStars = 100;
+      for (let i = 0; i < numberOfStars; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.opacity = Math.random() * 0.5 + 0.3;
+        starsContainer.appendChild(star);
+      }
+    }
+    createStars();
+  </script>
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
